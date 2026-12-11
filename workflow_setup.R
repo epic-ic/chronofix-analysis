@@ -1,5 +1,4 @@
-# Shared setup for workflow_local.R and workflow_cluster.R: scenario lists and
-# helpers.
+# Shared setup for workflow_local.R and workflow_cluster.R: scenario lists.
 #
 # The simulation parameters for each scenario are defined in
 # src/sim_params/sim_params.R, and the scenarios shown in each figure are
@@ -50,18 +49,3 @@ fit_scenarios <- c(setdiff(data_scenarios, "dependent_delays"),
 
 # Comparisons drawn by sim_comparison
 comparisons <- c("main_scenarios", "misspecification_scenarios")
-
-# The simulated data that a scenario needs
-data_scenario_for <- function(scenario) {
-  ifelse(scenario %in% names(misspecification_data),
-         misspecification_data[scenario],
-         scenario)
-}
-
-# The scenarios that a sim_comparison run needs collated results for
-comparison_needs <- function(comparison) {
-  env <- new.env()
-  sys.source(file.path("src", "sim_comparison", "support.R"), envir = env)
-  s <- env$comparison_scenarios[[comparison]]
-  s[!grepl("^gap", s)]
-}
