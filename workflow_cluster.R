@@ -12,7 +12,7 @@ library(orderly)
 library(hipercow)
 source("workflow_setup.R")
 
-# Setup ------------------------------------------------------------------------
+# Setup -----------------------------------------------------------------------
 
 # First time only, in this directory:
 # hipercow_init(driver = "dide-windows")
@@ -20,11 +20,11 @@ source("workflow_setup.R")
 # Install the packages in pkgdepends.txt on the cluster
 hipercow_provision(method = "pkgdepends")
 
-# 1) Simulation parameters (very quick - run locally) --------------------------
+# 1) Simulation parameters (very quick - run locally) -------------------------
 
 orderly_run("sim_params")
 
-# 2) Simulate data for all scenarios -------------------------------------------
+# 2) Simulate data for all scenarios ------------------------------------------
 
 sim_data <- task_create_bulk_expr(
   orderly::orderly_run("sim_data",
@@ -32,10 +32,9 @@ sim_data <- task_create_bulk_expr(
   data.frame(scenario = data_scenarios),
   resources = hipercow_resources(cores = 1))
 
-hipercow_bundle_wait(sim_data)
 hipercow_bundle_result(sim_data)
 
-# 3) Fit the model -------------------------------------------------------------
+# 3) Fit the model ------------------------------------------------------------
 # One task per scenario and dataset (20 scenarios x 100 datasets). Each task
 # runs 4 MCMC chains in parallel. To re-run a subset, replace fit_scenarios
 # with the scenarios you want.
@@ -50,20 +49,18 @@ sim_estim <- task_create_bulk_expr(
   fits,
   resources = hipercow_resources(cores = 4))
 
-hipercow_bundle_wait(sim_estim)
 hipercow_bundle_result(sim_estim)
 
-# 4) Collate fits for each scenario --------------------------------------------
+# 4) Collate fits for each scenario -------------------------------------------
 
 sim_collate <- task_create_bulk_expr(
   orderly::orderly_run("sim_collate", parameters = list(scenario = scenario)),
   data.frame(scenario = fit_scenarios),
   resources = hipercow_resources(cores = 4))
 
-hipercow_bundle_wait(sim_collate)
 hipercow_bundle_result(sim_collate)
 
-# 5) Visualisations and results quoted in text ---------------------------------
+# 5) Visualisations and results quoted in text --------------------------------
 
 main_scenarios <- task_create_expr(
   orderly::orderly_run(
@@ -80,3 +77,13 @@ misspecification_scenarios <- task_create_expr(
   resources = hipercow_resources(cores = 1)
 )
 task_result(misspecification_scenarios)
+
+# Ebola analysis --------------------------------------------------------------
+# Independent of the simulation study above (it can be run on its own)
+
+ebola_fit <- task_create_expr(
+  orderly::orderly_run("ebola_fit"),
+  resources = hipercow_resources(cores = 4))
+task_result(ebola_fit)
+
+orderly_run("ebola_results")
