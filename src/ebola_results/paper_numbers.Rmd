@@ -112,9 +112,10 @@ delay_table
 ```{r, echo = FALSE}
 groups <- table(delay_table$Group)
 delay_table <- delay_table %>% select(!Group)
+colnames(delay_table)[5] <- "Rate ($\\text{days}^{-1}$)"
 latex_table <- knitr::kable(delay_table, format = "latex", 
                             booktabs = TRUE, align = "lcccc",
-                            linesep = "") %>%
+                            linesep = "", escape = FALSE) %>%
                row_spec(0, bold = TRUE) %>%
                group_rows(index = groups, indent = FALSE)
 print(latex_table)
