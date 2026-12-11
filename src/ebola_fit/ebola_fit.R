@@ -2,7 +2,6 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(glue)
-library(monty)
 library(chronofix)
 
 orderly::orderly_resource("support.R")
@@ -12,7 +11,7 @@ source("plot.R")
 orderly::orderly_shared_resource("util.R")
 source("util.R")
 
-version_check("chronofix", "0.0.18")
+version_check("chronofix", "0.0.21")
 
 orderly::orderly_artefact(description = "MCMC outputs", 
                           files = c("outputs/samples.rds",

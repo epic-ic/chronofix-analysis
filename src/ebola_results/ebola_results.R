@@ -16,7 +16,7 @@ source("support.R")
 
 orderly::orderly_resource("paper_numbers.Rmd")
 
-version_check("chronofix", "0.0.18")
+version_check("chronofix", "0.0.21")
 
 orderly_dependency("ebola_fit", "latest", 
                    files = c("inputs/samples.rds" = "outputs/samples.rds",
