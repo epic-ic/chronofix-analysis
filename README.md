@@ -1,4 +1,4 @@
-# Chronofix simulation study
+# Chronofix simulation study & Ebola analysis
 
 Analysis code for the chronofix simulation study and the application to West
 African Ebola line list data. We use the [chronofix](https://github.com/epic-ic/chronofix)
