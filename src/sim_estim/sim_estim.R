@@ -1,6 +1,5 @@
 library(orderly)
 library(chronofix)
-library(monty)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
@@ -18,7 +17,7 @@ source("support.R")
 source("plot.R")
 source("util.R")
 
-version_check("chronofix", "0.0.16")
+version_check("chronofix", "0.0.21")
 
 scenario <- pars$scenario
 dataset <- pars$dataset

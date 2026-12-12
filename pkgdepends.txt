@@ -1,7 +1,8 @@
 # Repos
 repo::https://mrc-ide.r-universe.dev
+repo::https://epic-ic.r-universe.dev
 
-# Specific package versions
+# R-universe packages
 mrc-ide/monty
 epic-ic/chronofix
 
