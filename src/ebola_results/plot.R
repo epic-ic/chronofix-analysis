@@ -17,7 +17,7 @@ plot_events <- function(samples) {
   p_error_type <- plot_error_type(samples)
   p_est_date_diff <- plot_est_date_diff(samples)
   
-  combined_plot <- p_error_type + p_est_date_diff + 
+  p_error_type + p_est_date_diff + 
     plot_layout(ncol = 2, widths = c(1, 1), guides = "collect")
 }
 

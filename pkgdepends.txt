@@ -27,3 +27,5 @@ future
 forcats
 globals
 rmarkdown
+kableExtra
+svglite
