@@ -49,7 +49,6 @@ orderly_artefact(files = c("figures_pdf/coverage_and_bias_mean.pdf",
                            "figures_pdf/sensitivity_95.pdf",
                            "figures_pdf/specificity_50.pdf",
                            "figures_pdf/specificity_95.pdf",
-                           "figures_pdf/specificity_50_and_95.pdf",
                            "figures_tiff/coverage_and_bias_mean.tiff",
                            "figures_tiff/coverage_and_bias_cv.tiff",
                            "figures_tiff/coverage_and_bias_q95.tiff",
@@ -57,7 +56,6 @@ orderly_artefact(files = c("figures_pdf/coverage_and_bias_mean.pdf",
                            "figures_tiff/sensitivity_95.tiff",
                            "figures_tiff/specificity_50.tiff",
                            "figures_tiff/specificity_95.tiff",
-                           "figures_tiff/specificity_50_and_95.tiff",
                            "results_numbers.md"),
                  description = "Publication figures and results")
 
@@ -75,14 +73,12 @@ if (pars$comparison == "misspecification_scenarios") {
   h_perf <- 7.5
   w_sens <- 10
   h_sens <- 9
-  h_sens_both <- 16
 } else {
   # Defaults for "main_scenarios"
-  w_perf <- 13
-  h_perf <- 7.5
-  w_sens <- 13
-  h_sens <- 9
-  h_sens_both <- 16
+  w_perf <- 7.5
+  h_perf <- 7.5 * 7.5 / 13
+  w_sens <- 7.5
+  h_sens <- 7.5 * 9 / 13
 }
 
 # Coverage and relative bias plot for Mean
@@ -140,14 +136,6 @@ ggsave("figures_pdf/specificity_95.pdf",
 ggsave("figures_tiff/specificity_95.tiff",
        plot_specificity_figure(errors_summary, target_threshold = 0.95),
        width = w_sens, height = h_sens)
-
-# Specificity - both thresholds in the same figure
-ggsave("figures_pdf/specificity_50_and_95.pdf",
-       plot_all_specificity(errors_summary),
-       width = w_sens, height = h_sens_both)
-ggsave("figures_tiff/specificity_50_and_95.tiff",
-       plot_all_specificity(errors_summary),
-       width = w_sens, height = h_sens_both)
 
 # Numbers quoted in results text
 knitr::knit(
