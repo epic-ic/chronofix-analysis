@@ -27,3 +27,4 @@ future
 forcats
 globals
 rmarkdown
+ragg

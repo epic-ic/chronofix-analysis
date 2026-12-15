@@ -10,6 +10,7 @@ library(ggrastr)
 library(forcats)
 library(rmarkdown)
 library(knitr)
+library(ragg)
 
 pars <- orderly_parameters(comparison = "main_scenarios")
 
@@ -75,67 +76,76 @@ if (pars$comparison == "misspecification_scenarios") {
   h_sens <- 9
 } else {
   # Defaults for "main_scenarios"
-  w_perf <- 7.5
-  h_perf <- 7.5 * 7.5 / 13
-  w_sens <- 7.5
-  h_sens <- 7.5 * 9 / 13
+  w_perf <- 13
+  h_perf <- 7.5
+  w_sens <- 13
+  h_sens <- 9
+}
+
+# Save a TIFF at PLOS full-page width (7.5 in, 300 dpi). The plot is laid out
+# at width x height and then shrunk to fit, so it looks the same as the PDF.
+save_tiff <- function(filename, plot, width, height, target_width = 7.5) {
+  s <- target_width / width
+  ggsave(filename, plot, device = ragg::agg_tiff,
+         width = target_width, height = height * s, dpi = 300,
+         scaling = s, compression = "lzw", bg = "white")
 }
 
 # Coverage and relative bias plot for Mean
 ggsave("figures_pdf/coverage_and_bias_mean.pdf",
        plot_performance_figure(pars_summary, target_role = "Mean"), 
        width = w_perf, height = h_perf)
-ggsave("figures_tiff/coverage_and_bias_mean.tiff",
-       plot_performance_figure(pars_summary, target_role = "Mean"), 
-       width = w_perf, height = h_perf)
+save_tiff("figures_tiff/coverage_and_bias_mean.tiff",
+          plot_performance_figure(pars_summary, target_role = "Mean"), 
+          width = w_perf, height = h_perf)
 
 # Coverage and relative bias plot for CV
 ggsave("figures_pdf/coverage_and_bias_cv.pdf",
        plot_performance_figure(pars_summary, target_role = "CV"), 
        width = w_perf, height = h_perf)
-ggsave("figures_tiff/coverage_and_bias_cv.tiff",
-       plot_performance_figure(pars_summary, target_role = "CV"), 
-       width = w_perf, height = h_perf)
+save_tiff("figures_tiff/coverage_and_bias_cv.tiff",
+          plot_performance_figure(pars_summary, target_role = "CV"), 
+          width = w_perf, height = h_perf)
 
 # Coverage and relative bias plot for 95th quantile
 ggsave("figures_pdf/coverage_and_bias_q95.pdf",
        plot_performance_figure(pars_summary, target_role = "95th Quantile"), 
        width = w_perf, height = h_perf)
-ggsave("figures_tiff/coverage_and_bias_q95.tiff",
-       plot_performance_figure(pars_summary, target_role = "95th Quantile"), 
-       width = w_perf, height = h_perf)
+save_tiff("figures_tiff/coverage_and_bias_q95.tiff",
+          plot_performance_figure(pars_summary, target_role = "95th Quantile"), 
+          width = w_perf, height = h_perf)
 
 # Sensitivity - 50% threshold
 ggsave("figures_pdf/sensitivity_50.pdf",
        plot_sensitivity_figure(errors_summary, target_threshold = 0.5),
        width = w_sens, height = h_sens)
-ggsave("figures_tiff/sensitivity_50.tiff",
-       plot_sensitivity_figure(errors_summary, target_threshold = 0.5),
-       width = w_sens, height = h_sens)
+save_tiff("figures_tiff/sensitivity_50.tiff",
+          plot_sensitivity_figure(errors_summary, target_threshold = 0.5),
+          width = w_sens, height = h_sens)
 
 # Sensitivity - 95% threshold
 ggsave("figures_pdf/sensitivity_95.pdf",
        plot_sensitivity_figure(errors_summary, target_threshold = 0.95),
        width = w_sens, height = h_sens)
-ggsave("figures_tiff/sensitivity_95.tiff",
-       plot_sensitivity_figure(errors_summary, target_threshold = 0.95),
-       width = w_sens, height = h_sens)
+save_tiff("figures_tiff/sensitivity_95.tiff",
+          plot_sensitivity_figure(errors_summary, target_threshold = 0.95),
+          width = w_sens, height = h_sens)
 
 # Specificity - 50% threshold
 ggsave("figures_pdf/specificity_50.pdf",
        plot_specificity_figure(errors_summary, target_threshold = 0.5),
        width = w_sens, height = h_sens)
-ggsave("figures_tiff/specificity_50.tiff",
-       plot_specificity_figure(errors_summary, target_threshold = 0.5),
-       width = w_sens, height = h_sens)
+save_tiff("figures_tiff/specificity_50.tiff",
+          plot_specificity_figure(errors_summary, target_threshold = 0.5),
+          width = w_sens, height = h_sens)
 
 # Specificity - 95% threshold
 ggsave("figures_pdf/specificity_95.pdf",
        plot_specificity_figure(errors_summary, target_threshold = 0.95),
        width = w_sens, height = h_sens)
-ggsave("figures_tiff/specificity_95.tiff",
-       plot_specificity_figure(errors_summary, target_threshold = 0.95),
-       width = w_sens, height = h_sens)
+save_tiff("figures_tiff/specificity_95.tiff",
+          plot_specificity_figure(errors_summary, target_threshold = 0.95),
+          width = w_sens, height = h_sens)
 
 # Numbers quoted in results text
 knitr::knit(
