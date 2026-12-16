@@ -62,51 +62,51 @@ ggsave("figures_pdf/ebola_delays_ribbon.pdf",
                                         show_title = FALSE,
                                         show_legend = FALSE),
        width = 20, height = 12)
-ggsave("figures_tiff/ebola_delays_ribbon.tiff", 
-       chronofix::chronofix_plot_delays(samples, plot_style = "ribbon",
-                                        show_title = FALSE,
-                                        show_legend = FALSE),
-       width = 20, height = 12)
+save_tiff("figures_tiff/ebola_delays_ribbon.tiff", 
+          chronofix::chronofix_plot_delays(samples, plot_style = "ribbon",
+                                           show_title = FALSE,
+                                           show_legend = FALSE),
+          width = 20, height = 12)
 
 ggsave("figures_pdf/ebola_delays_spaghetti.pdf", 
        chronofix::chronofix_plot_delays(samples, plot_style = "spaghetti",
                                         show_title = FALSE,
                                         show_legend = FALSE),
        width = 20, height = 12)
-ggsave("figures_tiff/ebola_delays_spaghetti.tiff", 
-       chronofix::chronofix_plot_delays(samples, plot_style = "spaghetti",
-                                        show_title = FALSE,
-                                        show_legend = FALSE),
-       width = 20, height = 12)
+save_tiff("figures_tiff/ebola_delays_spaghetti.tiff", 
+          chronofix::chronofix_plot_delays(samples, plot_style = "spaghetti",
+                                           show_title = FALSE,
+                                           show_legend = FALSE),
+          width = 20, height = 12)
 
 ggsave("figures_pdf/ebola_dates_and_errors.pdf", 
        plot_events(samples),
        width = 12, height = 7.2)
-ggsave("figures_tiff/ebola_dates_and_errors.tiff", 
-       plot_events(samples),
-       width = 12, height = 7.2)
+save_tiff("figures_tiff/ebola_dates_and_errors.tiff", 
+          plot_events(samples),
+          width = 12, height = 7.2)
 
 
 ggsave("figures_pdf/ebola_individual1.pdf", 
        chronofix::chronofix_plot_individual(samples, id = 76),
        width = 12, height = 9)
-ggsave("figures_tiff/ebola_individual1.tiff", 
-       chronofix::chronofix_plot_individual(samples, id = 76),
-       width = 12, height = 9)
+save_tiff("figures_tiff/ebola_individual1.tiff", 
+          chronofix::chronofix_plot_individual(samples, id = 76),
+          width = 12, height = 9)
 
 ggsave("figures_pdf/ebola_individual2.pdf", 
        chronofix::chronofix_plot_individual(samples, id = 1637),
        width = 12, height = 9)
-ggsave("figures_tiff/ebola_individual2.tiff", 
-       chronofix::chronofix_plot_individual(samples, id = 1637),
-       width = 12, height = 9)
+save_tiff("figures_tiff/ebola_individual2.tiff", 
+          chronofix::chronofix_plot_individual(samples, id = 1637),
+          width = 12, height = 9)
 
 ggsave("figures_pdf/ebola_individual3.pdf", 
        chronofix::chronofix_plot_individual(samples, id = 3703),
        width = 12, height = 9)
-ggsave("figures_tiff/ebola_individual3.tiff", 
-       chronofix::chronofix_plot_individual(samples, id = 3703),
-       width = 12, height = 9)
+save_tiff("figures_tiff/ebola_individual3.tiff", 
+          chronofix::chronofix_plot_individual(samples, id = 3703),
+          width = 12, height = 9)
 
 ## Render rmd
 rmarkdown::render("paper_numbers.Rmd", output_dir = "outputs")

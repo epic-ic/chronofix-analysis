@@ -16,9 +16,11 @@ pars <- orderly_parameters(comparison = "main_scenarios")
 
 orderly_resource("support.R")
 orderly_resource("plot.R")
+orderly_shared_resource("util.R")
 orderly_resource("results_numbers.Rmd")
 source("support.R")
 source("plot.R")
+source("util.R")
 
 scenarios <- comparison_scenarios[[pars$comparison]]
 
@@ -82,14 +84,6 @@ if (pars$comparison == "misspecification_scenarios") {
   h_sens <- 9
 }
 
-# Save a TIFF at PLOS full-page width (7.5 in, 300 dpi). The plot is laid out
-# at width x height and then shrunk to fit, so it looks the same as the PDF.
-save_tiff <- function(filename, plot, width, height, target_width = 7.5) {
-  s <- target_width / width
-  ggsave(filename, plot, device = ragg::agg_tiff,
-         width = target_width, height = height * s, dpi = 300,
-         scaling = s, compression = "lzw", bg = "white")
-}
 
 # Coverage and relative bias plot for Mean
 ggsave("figures_pdf/coverage_and_bias_mean.pdf",
