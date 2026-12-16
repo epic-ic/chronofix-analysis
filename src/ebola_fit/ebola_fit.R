@@ -11,7 +11,7 @@ source("plot.R")
 orderly::orderly_shared_resource("util.R")
 source("util.R")
 
-version_check("chronofix", "0.0.21")
+version_check("chronofix", "0.0.22")
 
 orderly::orderly_artefact(description = "MCMC outputs", 
                           files = c("outputs/samples.rds",
@@ -68,6 +68,8 @@ hyperparameters <- chronofix_hyperparameters(
 )
 
 # Run MCMC -------------------------------------------------------------------
+
+set.seed(1)
 
 samples <- chronofix_mcmc(data, delay_map, hyperparameters, control = control)
 saveRDS(samples, "outputs/samples.rds")
