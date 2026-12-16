@@ -33,13 +33,11 @@ orderly_artefact(description = "paper numbers",
 
 orderly_artefact(description = "figures",
                  files = c("figures_pdf/ebola_delays_ribbon.pdf",
-                           "figures_pdf/ebola_delays_spaghetti.pdf",
                            "figures_pdf/ebola_dates_and_errors.pdf",
                            "figures_pdf/ebola_individual1.pdf",
                            "figures_pdf/ebola_individual2.pdf",
                            "figures_pdf/ebola_individual3.pdf",
                            "figures_tiff/ebola_delays_ribbon.tif",
-                           "figures_tiff/ebola_delays_spaghetti.tif",
                            "figures_tiff/ebola_dates_and_errors.tif",
                            "figures_tiff/ebola_individual1.tif",
                            "figures_tiff/ebola_individual2.tif",
@@ -64,17 +62,6 @@ ggsave("figures_pdf/ebola_delays_ribbon.pdf",
        width = 20, height = 12)
 save_tiff("figures_tiff/ebola_delays_ribbon.tif", 
           chronofix::chronofix_plot_delays(samples, plot_style = "ribbon",
-                                           show_title = FALSE,
-                                           show_legend = FALSE),
-          width = 20, height = 12)
-
-ggsave("figures_pdf/ebola_delays_spaghetti.pdf", 
-       chronofix::chronofix_plot_delays(samples, plot_style = "spaghetti",
-                                        show_title = FALSE,
-                                        show_legend = FALSE),
-       width = 20, height = 12)
-save_tiff("figures_tiff/ebola_delays_spaghetti.tif", 
-          chronofix::chronofix_plot_delays(samples, plot_style = "spaghetti",
                                            show_title = FALSE,
                                            show_legend = FALSE),
           width = 20, height = 12)
