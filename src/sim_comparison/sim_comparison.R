@@ -52,13 +52,13 @@ orderly_artefact(files = c("figures_pdf/coverage_and_bias_mean.pdf",
                            "figures_pdf/sensitivity_95.pdf",
                            "figures_pdf/specificity_50.pdf",
                            "figures_pdf/specificity_95.pdf",
-                           "figures_tiff/coverage_and_bias_mean.tiff",
-                           "figures_tiff/coverage_and_bias_cv.tiff",
-                           "figures_tiff/coverage_and_bias_q95.tiff",
-                           "figures_tiff/sensitivity_50.tiff",
-                           "figures_tiff/sensitivity_95.tiff",
-                           "figures_tiff/specificity_50.tiff",
-                           "figures_tiff/specificity_95.tiff",
+                           "figures_tiff/coverage_and_bias_mean.tif",
+                           "figures_tiff/coverage_and_bias_cv.tif",
+                           "figures_tiff/coverage_and_bias_q95.tif",
+                           "figures_tiff/sensitivity_50.tif",
+                           "figures_tiff/sensitivity_95.tif",
+                           "figures_tiff/specificity_50.tif",
+                           "figures_tiff/specificity_95.tif",
                            "results_numbers.md"),
                  description = "Publication figures and results")
 
@@ -89,7 +89,7 @@ if (pars$comparison == "misspecification_scenarios") {
 ggsave("figures_pdf/coverage_and_bias_mean.pdf",
        plot_performance_figure(pars_summary, target_role = "Mean"), 
        width = w_perf, height = h_perf)
-save_tiff("figures_tiff/coverage_and_bias_mean.tiff",
+save_tiff("figures_tiff/coverage_and_bias_mean.tif",
           plot_performance_figure(pars_summary, target_role = "Mean"), 
           width = w_perf, height = h_perf)
 
@@ -97,7 +97,7 @@ save_tiff("figures_tiff/coverage_and_bias_mean.tiff",
 ggsave("figures_pdf/coverage_and_bias_cv.pdf",
        plot_performance_figure(pars_summary, target_role = "CV"), 
        width = w_perf, height = h_perf)
-save_tiff("figures_tiff/coverage_and_bias_cv.tiff",
+save_tiff("figures_tiff/coverage_and_bias_cv.tif",
           plot_performance_figure(pars_summary, target_role = "CV"), 
           width = w_perf, height = h_perf)
 
@@ -105,7 +105,7 @@ save_tiff("figures_tiff/coverage_and_bias_cv.tiff",
 ggsave("figures_pdf/coverage_and_bias_q95.pdf",
        plot_performance_figure(pars_summary, target_role = "95th Quantile"), 
        width = w_perf, height = h_perf)
-save_tiff("figures_tiff/coverage_and_bias_q95.tiff",
+save_tiff("figures_tiff/coverage_and_bias_q95.tif",
           plot_performance_figure(pars_summary, target_role = "95th Quantile"), 
           width = w_perf, height = h_perf)
 
@@ -113,7 +113,7 @@ save_tiff("figures_tiff/coverage_and_bias_q95.tiff",
 ggsave("figures_pdf/sensitivity_50.pdf",
        plot_sensitivity_figure(errors_summary, target_threshold = 0.5),
        width = w_sens, height = h_sens)
-save_tiff("figures_tiff/sensitivity_50.tiff",
+save_tiff("figures_tiff/sensitivity_50.tif",
           plot_sensitivity_figure(errors_summary, target_threshold = 0.5),
           width = w_sens, height = h_sens)
 
@@ -121,7 +121,7 @@ save_tiff("figures_tiff/sensitivity_50.tiff",
 ggsave("figures_pdf/sensitivity_95.pdf",
        plot_sensitivity_figure(errors_summary, target_threshold = 0.95),
        width = w_sens, height = h_sens)
-save_tiff("figures_tiff/sensitivity_95.tiff",
+save_tiff("figures_tiff/sensitivity_95.tif",
           plot_sensitivity_figure(errors_summary, target_threshold = 0.95),
           width = w_sens, height = h_sens)
 
@@ -129,7 +129,7 @@ save_tiff("figures_tiff/sensitivity_95.tiff",
 ggsave("figures_pdf/specificity_50.pdf",
        plot_specificity_figure(errors_summary, target_threshold = 0.5),
        width = w_sens, height = h_sens)
-save_tiff("figures_tiff/specificity_50.tiff",
+save_tiff("figures_tiff/specificity_50.tif",
           plot_specificity_figure(errors_summary, target_threshold = 0.5),
           width = w_sens, height = h_sens)
 
@@ -137,7 +137,7 @@ save_tiff("figures_tiff/specificity_50.tiff",
 ggsave("figures_pdf/specificity_95.pdf",
        plot_specificity_figure(errors_summary, target_threshold = 0.95),
        width = w_sens, height = h_sens)
-save_tiff("figures_tiff/specificity_95.tiff",
+save_tiff("figures_tiff/specificity_95.tif",
           plot_specificity_figure(errors_summary, target_threshold = 0.95),
           width = w_sens, height = h_sens)
 

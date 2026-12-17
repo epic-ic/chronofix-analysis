@@ -105,6 +105,9 @@ summarise_errors <- function(samples) {
 
 
 plot_est_date_diff <- function(samples, absolute = FALSE){
+  ## Setting the seed here so we always get the same jitter
+  set.seed(1)
+  
   id <- attr(samples$data, "id")
   group <- attr(samples$data, "group")
   
