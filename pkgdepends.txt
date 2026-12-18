@@ -8,7 +8,6 @@ chronofix
 
 # CRAN
 orderly
-parallel
 tibble
 dplyr
 tidyr
@@ -21,11 +20,7 @@ bayesplot
 stringr
 scales
 ggrastr
-png
-furrr
-future
 forcats
-globals
 rmarkdown
 ragg
 kableExtra
