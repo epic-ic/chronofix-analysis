@@ -17,7 +17,7 @@ source("support.R")
 source("plot.R")
 source("util.R")
 
-version_check("chronofix", "0.0.22")
+version_check("chronofix", "0.1.0")
 
 scenario <- pars$scenario
 dataset <- pars$dataset
