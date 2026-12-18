@@ -15,6 +15,7 @@ source("workflow_setup.R")
 # Setup -----------------------------------------------------------------------
 
 # First time only, in this directory:
+# orderly_init()
 # hipercow_init(driver = "dide-windows")
 
 # Install the packages in pkgdepends.txt on the cluster

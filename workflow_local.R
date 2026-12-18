@@ -14,6 +14,11 @@
 library(orderly)
 source("workflow_setup.R")
 
+# Setup -----------------------------------------------------------------------
+
+# First time only, in this directory:
+# orderly_init()
+
 # 1) Simulation parameters ----------------------------------------------------
 
 orderly_run("sim_params")

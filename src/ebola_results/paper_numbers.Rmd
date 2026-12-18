@@ -83,11 +83,11 @@ latex_table <- knitr::kable(comparison_table,
                                              names(comparison_table)),
                             linesep = "", digits = 2,
                             format.args = list(nsmall = 2)) %>%
-               row_spec(0, bold = TRUE) %>%
-               add_header_above(c(" ", "Mean (days)" = 2, 
+               kableExtra::row_spec(0, bold = TRUE) %>%
+               kableExtra::add_header_above(c(" ", "Mean (days)" = 2, 
                                   "Median (days)" = 2, "CV" = 2),
                                 bold = TRUE) %>%
-               group_rows(index = groups, indent = FALSE)
+               kableExtra::group_rows(index = groups, indent = FALSE)
                
 print(latex_table)
 ```
@@ -116,8 +116,8 @@ colnames(delay_table)[5] <- "Rate ($\\text{days}^{-1}$)"
 latex_table <- knitr::kable(delay_table, format = "latex", 
                             booktabs = TRUE, align = "lcccc",
                             linesep = "", escape = FALSE) %>%
-               row_spec(0, bold = TRUE) %>%
-               group_rows(index = groups, indent = FALSE)
+               kableExtra::row_spec(0, bold = TRUE) %>%
+               kableExtra::group_rows(index = groups, indent = FALSE)
 print(latex_table)
 ```
 

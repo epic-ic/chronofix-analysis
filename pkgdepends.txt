@@ -3,12 +3,11 @@ repo::https://mrc-ide.r-universe.dev
 repo::https://epic-ic.r-universe.dev
 
 # R-universe packages
-mrc-ide/monty
-epic-ic/chronofix
+monty
+chronofix
 
 # CRAN
 orderly
-parallel
 tibble
 dplyr
 tidyr
@@ -21,9 +20,8 @@ bayesplot
 stringr
 scales
 ggrastr
-png
-furrr
-future
 forcats
-globals
 rmarkdown
+ragg
+kableExtra
+svglite

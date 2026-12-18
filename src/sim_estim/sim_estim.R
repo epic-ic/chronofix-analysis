@@ -17,7 +17,7 @@ source("support.R")
 source("plot.R")
 source("util.R")
 
-version_check("chronofix", "0.0.21")
+version_check("chronofix", "0.0.22")
 
 scenario <- pars$scenario
 dataset <- pars$dataset
@@ -86,6 +86,8 @@ hyperparameters <- chronofix_hyperparameters(
 )
 
 # Run MCMC -------------------------------------------------------------------
+
+set.seed(1)
 
 date_model <- scenarios[[pars_scenario]]$date_model
 error_model <- scenarios[[pars_scenario]]$error_model
